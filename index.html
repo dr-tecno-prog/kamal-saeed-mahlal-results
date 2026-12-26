@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نتيجة مدرسة كمال سعيد مهلهل — إدارة غرب الفيوم التعليمية</title>
+<meta name="description" content="الاستعلام عن نتيجة الطلاب بمدرسة كمال سعيد مهلهل تعليم أساسي — إدارة غرب الفيوم التعليمية. اكتب الرقم القومي للطالب واعرف النتيجة.">
+<meta name="theme-color" content="#0f6b58">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12332c; --ink-soft:#557068; --teal:#0f6b58; --teal-2:#148a70; --teal-dark:#0a4b3e;
+  --mint:#eef7f3; --mint-2:#e2f0ea; --gold:#c9a24a; --line:#e3ece8;
+  --ok:#1c7a4c; --warn:#9a6712; --bad:#a83232;
+  --card:#ffffff;
+  --shadow:0 14px 34px rgba(15,60,50,.09), 0 2px 6px rgba(15,60,50,.05);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  color:var(--ink); line-height:1.75; -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1100px 560px at 100% -8%, #dcefe7 0%, rgba(220,239,231,0) 62%),
+    radial-gradient(900px 520px at -8% 4%, #f4efdf 0%, rgba(244,239,223,0) 58%),
+    #f8fbf9;
+  min-height:100vh;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.5; z-index:0;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g fill='none' stroke='%230f6b58' stroke-opacity='0.055' stroke-width='1'><path d='M32 4 L60 32 L32 60 L4 32 Z'/><circle cx='32' cy='32' r='12'/></g></svg>");
+}
+.wrap{position:relative; z-index:1; max-width:660px; margin:0 auto; padding:26px 18px 40px}
+.site-header{text-align:center; padding:8px 0 22px}
+.emblem{
+  width:74px; height:74px; margin:0 auto 14px; border-radius:24px; display:grid; place-items:center;
+  background:linear-gradient(160deg,var(--teal-2),var(--teal-dark));
+  box-shadow:0 12px 26px rgba(10,75,62,.28), inset 0 1px 0 rgba(255,255,255,.25);
+  animation:pop .7s cubic-bezier(.2,.9,.25,1) both;
+}
+.emblem svg{width:40px;height:40px;display:block}
+h1{
+  font-size:clamp(1.35rem,5.2vw,1.75rem); font-weight:800; margin:0 0 6px; letter-spacing:-.2px;
+}
+.sub{margin:0; font-size:.94rem; color:var(--ink-soft); font-weight:600}
+.sub2{
+  display:inline-block; margin:12px 0 0; padding:6px 16px; border-radius:999px;
+  background:#fff; border:1px solid var(--line); font-size:.85rem; font-weight:700; color:var(--teal);
+  box-shadow:0 4px 12px rgba(15,60,50,.06);
+}
+.cheer-line{
+  margin:16px 0 0; font-size:.92rem; color:var(--ink-soft); font-weight:600;
+  animation:fade .9s ease .2s both;
+}
+.card{
+  background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow);
+  border:1px solid rgba(227,236,232,.9); padding:22px 20px;
+}
+.query-card{margin-top:22px}
+.field-label{display:block; font-weight:700; font-size:.95rem; margin-bottom:10px}
+.input-shell{position:relative}
+#nid{
+  width:100%; height:58px; border-radius:16px; border:1.6px solid var(--line); background:#fbfdfc;
+  padding:0 18px; font-family:inherit; font-size:1.12rem; font-weight:600; color:var(--ink);
+  letter-spacing:.09em; text-align:center; direction:ltr; outline:none;
+  transition:border-color .2s, box-shadow .2s, background .2s;
+}
+#nid::placeholder{letter-spacing:0; font-weight:500; color:#9bb0a9; font-size:1rem}
+#nid:focus{border-color:var(--teal-2); background:#fff; box-shadow:0 0 0 4px rgba(20,138,112,.12)}
+button{font-family:inherit}
+#go{
+  width:100%; height:56px; margin-top:14px; border:0; border-radius:16px; cursor:pointer;
+  background:linear-gradient(160deg,var(--teal-2),var(--teal-dark)); color:#fff;
+  font-size:1.05rem; font-weight:800; letter-spacing:.2px;
+  box-shadow:0 12px 24px rgba(10,75,62,.22);
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  transition:transform .15s ease, box-shadow .2s ease, filter .2s;
+}
+#go:hover{filter:brightness(1.04); box-shadow:0 14px 28px rgba(10,75,62,.28)}
+#go:active{transform:scale(.985)}
+#go[disabled]{opacity:.75; cursor:progress}
+.spinner{
+  width:19px;height:19px;border-radius:50%;border:2.4px solid rgba(255,255,255,.35);
+  border-top-color:#fff; animation:spin .8s linear infinite; display:none;
+}
+#go.loading .spinner{display:block}
+.hint{margin:12px 2px 0; font-size:.82rem; color:var(--ink-soft); font-weight:500; line-height:1.7}
+.hint b{color:var(--teal); font-weight:700}
+.demo-hint{margin:8px 2px 0; font-size:.8rem; color:#8a7a3f; font-weight:600; display:none}
+body.demo .demo-hint{display:block}
+
+/* ===== النتيجة ===== */
+.result{margin-top:18px; display:block}
+.result-card{padding:0; overflow:hidden}
+.result-head{
+  padding:22px 20px 18px;
+  background:linear-gradient(165deg,#f1f9f5,#eaf4ef);
+  border-bottom:1px solid var(--line);
+}
+.eyebrow{margin:0 0 4px; font-size:.78rem; font-weight:700; color:var(--teal); letter-spacing:.3px}
+.student-name{margin:0 0 12px; font-size:clamp(1.15rem,4.6vw,1.4rem); font-weight:800; line-height:1.4}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{
+  display:inline-flex; align-items:center; gap:6px; padding:5px 13px; border-radius:999px;
+  font-size:.8rem; font-weight:700; background:#fff; border:1px solid var(--line); color:var(--ink-soft);
+}
+.chip.ok{background:#e8f6ee; border-color:#c9e8d6; color:var(--ok)}
+.chip.warn{background:#fdf3e2; border-color:#f0dcb6; color:var(--warn)}
+.chip.bad{background:#fbeceb; border-color:#f0cfcc; color:var(--bad)}
+.result-body{padding:18px 20px 20px}
+.section-title{margin:0 0 12px; font-size:.86rem; font-weight:700; color:var(--ink-soft)}
+.subjects{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.subject{
+  border:1px solid var(--line); border-radius:15px; padding:11px 13px; background:#fbfdfc;
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  animation:rise .45s cubic-bezier(.2,.85,.3,1) both;
+}
+.subject .s-name{font-size:.83rem; font-weight:600; color:var(--ink-soft); line-height:1.5}
+.subject .s-val{font-size:1.12rem; font-weight:800; color:var(--teal-dark); white-space:nowrap}
+.totals{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:14px}
+.total-box{
+  border-radius:16px; padding:12px 14px; text-align:center;
+  background:linear-gradient(160deg,#f3faf6,#e9f4ef); border:1px solid var(--mint-2);
+}
+.total-box .t-label{display:block; font-size:.78rem; font-weight:700; color:var(--ink-soft); margin-bottom:2px}
+.total-box .t-val{font-size:1.4rem; font-weight:800; color:var(--teal-dark); line-height:1.3}
+.cheer{
+  margin:16px 0 0; padding:13px 16px; border-radius:15px; background:#fdf9ef;
+  border:1px solid #f0e5c9; border-right:4px solid var(--gold);
+  font-size:.9rem; font-weight:600; color:#6f5a1f; line-height:1.8;
+}
+.notes{
+  margin:12px 0 0; padding:12px 14px; border-radius:14px; background:var(--mint);
+  font-size:.85rem; color:var(--ink-soft); font-weight:600; line-height:1.8;
+}
+.actions{display:flex; gap:10px; margin-top:16px}
+.btn-ghost{
+  flex:1; height:48px; border-radius:14px; border:1.5px solid var(--line); background:#fff;
+  color:var(--teal-dark); font-weight:700; font-size:.92rem; cursor:pointer;
+  transition:background .2s, border-color .2s, transform .15s;
+}
+.btn-ghost:hover{background:var(--mint); border-color:var(--mint-2)}
+.btn-ghost:active{transform:scale(.985)}
+
+/* ===== حالات ===== */
+.state-card{text-align:center; padding:26px 20px}
+.state-icon{
+  width:56px;height:56px;border-radius:18px;margin:0 auto 14px;display:grid;place-items:center;
+  background:var(--mint); color:var(--teal);
+}
+.state-icon svg{width:28px;height:28px}
+.state-title{margin:0 0 8px; font-size:1.05rem; font-weight:800}
+.state-text{margin:0; font-size:.9rem; color:var(--ink-soft); font-weight:600; line-height:1.9}
+.state-card.info{border-top:4px solid var(--gold)}
+.state-card.err{border-top:4px solid var(--bad)}
+.state-card.err .state-icon{background:#fbeceb; color:var(--bad)}
+.state-card.info .state-icon{background:#fdf6e6; color:var(--warn)}
+
+/* ===== المراحل ===== */
+.stages{margin-top:18px; padding:20px}
+.stages h3{margin:0 0 12px; font-size:1rem; font-weight:800}
+.stage-row{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:11px 0; border-bottom:1px dashed var(--line); font-size:.9rem;
+}
+.stage-row:last-of-type{border-bottom:0}
+.stage-row .st-name{font-weight:700}
+.stage-row .st-grades{color:var(--ink-soft); font-weight:600; font-size:.85rem}
+.stage-note{
+  margin:12px 0 0; padding:12px 14px; border-radius:14px; background:#fdf6e6;
+  border:1px solid #f2e6c8; font-size:.83rem; color:#7a6420; font-weight:600; line-height:1.85;
+}
+footer{margin-top:26px; text-align:center; font-size:.8rem; color:#8aa39a; font-weight:600; line-height:2}
+footer .f-name{color:var(--ink-soft); font-weight:700}
+footer .f-credit{font-size:.75rem; color:#a3b6ae}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{from{opacity:0; transform:scale(.85) translateY(8px)} to{opacity:1; transform:none}}
+@keyframes rise{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+@keyframes fade{from{opacity:0} to{opacity:1}}
+.reveal{animation:rise .5s cubic-bezier(.2,.85,.3,1) both}
+
+@media (max-width:360px){
+  .subjects{grid-template-columns:1fr}
+  .wrap{padding:20px 14px 32px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s !important; animation-delay:0s !important; transition-duration:.001s !important}
+}
+@media print{
+  body{background:#fff}
+  body::before{display:none}
+  .query-card,.stages,.site-header .emblem,.cheer-line,.actions,footer{display:none !important}
+  .result-card{box-shadow:none; border:1px solid #ccc}
+  .wrap{max-width:100%; padding:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="emblem" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 9.5 12 4.5 2 9.5l10 5 10-5Z"/>
+        <path d="M6 11.8v5.1c0 1.7 2.7 3.1 6 3.1s6-1.4 6-3.1v-5.1"/>
+        <path d="M22 9.5v5.2"/>
+      </svg>
+    </div>
+    <h1>مدرسة كمال سعيد مهلهل</h1>
+    <p class="sub">تعليم أساسي · إدارة غرب الفيوم التعليمية</p>
+    <p class="sub2">بوابة الاستعلام عن نتيجة الطلاب</p>
+    <p class="cheer-line" id="cheerLine">كل مجهود بيتحوّل لنتيجة… وكل نتيجة بداية جديدة 💚</p>
+  </header>
+
+  <main>
+    <section class="card query-card" aria-labelledby="queryTitle">
+      <label class="field-label" id="queryTitle" for="nid">الرقم القومي للطالب</label>
+      <div class="input-shell">
+        <input id="nid" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off"
+               spellcheck="false" maxlength="20" placeholder="اكتب الرقم القومي هنا" dir="ltr">
+      </div>
+      <button id="go" type="button">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="goText">استعلام عن النتيجة</span>
+      </button>
+      <p class="hint">الرقم القومي <b>١٤ رقم</b> — موجود في شهادة الميلاد أو بطاقة ولي الأمر.</p>
+      <p class="demo-hint">نسخة تجريبية للاختبار: جرّب الرقم <b>0</b> أو <b>1</b>.</p>
+    </section>
+
+    <section id="result" class="result" aria-live="polite" aria-atomic="true"></section>
+
+    <section class="card stages" aria-labelledby="stagesTitle">
+      <h3 id="stagesTitle">المراحل والصفوف</h3>
+      <div class="stage-row">
+        <span class="st-name">المرحلة الابتدائية</span>
+        <span class="st-grades">من الأول إلى السادس الابتدائي</span>
+      </div>
+      <div class="stage-row">
+        <span class="st-name">المرحلة الإعدادية</span>
+        <span class="st-grades">الأول والثاني الإعدادي</span>
+      </div>
+      <p class="stage-note">
+        نتيجة <b>الصف الثالث الإعدادي</b> تُعلن ورقياً من الكنترول بالمدرسة، وغير متاحة على الموقع.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="f-name">مدرسة كمال سعيد مهلهل تعليم أساسي — إدارة غرب الفيوم التعليمية</div>
+    <div>نتيجة العام الدراسي ٢٠٢٦ / ٢٠٢٧</div>
+    <div class="f-credit">تصميم وتطوير: م. خالد شعبان · 01098847174</div>
+  </footer>
+</div>
+<noscript>
+  <div style="max-width:660px;margin:0 auto;padding:0 18px 30px;text-align:center;font-family:Cairo,sans-serif;font-weight:700;color:#a83232">
+    الموقع محتاج تشغيل الجافاسكريبت في المتصفح عشان تعرض النتيجة.
+  </div>
+</noscript>
+<script>
+(function () {
+  "use strict";
+
+  /* =====================================================================
+     ⚙️ الإعدادات — ده المكان الوحيد اللي بتتغير فيه حاجة
+     عشان تربط الموقع بالشيت الحقيقي: غيّر SHEET_ID و SHEET_GID بس.
+     SHEET_ID = الجزء اللي بين /d/ و /edit في لينك الشيت
+     SHEET_GID = رقم التاب اللي في آخر اللينك بعد #gid=
+     ===================================================================== */
+  var CONFIG = {
+    SHEET_ID: "1z_1HRKigvgh56TwHIJ0gRFyWZ7qD_-UYW2WjikJi6Jc",
+    SHEET_GID: "21514068",
+    CACHE_MINUTES: 5
+  };
+
+  var CACHE_KEY = "ksm_result_cache_v1";
+  var $ = function (sel) { return document.querySelector(sel); };
+  var nidInput = $("#nid"), goBtn = $("#go"), goText = $("#goText"), resultEl = $("#result");
+
+  if (/[?&]demo/.test(location.search)) document.body.classList.add("demo");
+
+  /* ---------- أدوات نصية ---------- */
+  var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+  function toLatinDigits(s) {
+    return String(s == null ? "" : s).replace(/[٠-٩]/g, function (d) { return String(AR_DIGITS.indexOf(d)); })
+      .replace(/[۰-۹]/g, function (d) { return String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)); });
+  }
+  function onlyDigits(s) { return toLatinDigits(s).replace(/[^0-9]/g, ""); }
+  function norm(s) {
+    return String(s == null ? "" : s)
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+      .replace(/[إأآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[ؤئ]/g, "ء")
+      .replace(/[ًٌٍَُِّْ]/g, "")
+      .replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function fmtNum(v) {
+    if (v === "" || v === null || v === undefined) return "";
+    var n = Number(v);
+    if (!isFinite(n)) return String(v);
+    return (Math.round(n * 100) / 100).toString();
+  }
+  function isNumeric(v) {
+    if (v === "" || v === null || v === undefined) return false;
+    return isFinite(Number(toLatinDigits(v).toString().replace(/%/g, "").trim()));
+  }
+
+  /* ---------- قراءة الشيت ---------- */
+  function parseGviz(text) {
+    var start = text.indexOf("{"), end = text.lastIndexOf("}");
+    if (start < 0 || end < 0) throw new Error("bad-response");
+    var json = JSON.parse(text.slice(start, end + 1));
+    if (json.status !== "ok") throw new Error("sheet-status");
+    var cols = (json.table.cols || []).map(function (c, i) {
+      var label = String(c.label || "").trim();
+      return label || ("عمود " + (i + 1));
+    });
+    var seen = {};
+    cols = cols.map(function (label) {
+      if (seen[label]) { seen[label] += 1; return label + " (" + seen[label] + ")"; }
+      seen[label] = 1; return label;
+    });
+    var rows = (json.table.rows || []).map(function (r) {
+      return cols.map(function (_, i) {
+        var cell = r.c && r.c[i];
+        if (!cell || cell.v === null || cell.v === undefined) return "";
+        return cell.v;
+      });
+    });
+    return { cols: cols, rows: rows };
+  }
+
+  function readCache() {
+    try {
+      var raw = sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      if (!obj || !obj.at || Date.now() - obj.at > CONFIG.CACHE_MINUTES * 60000) return null;
+      return obj.data;
+    } catch (e) { return null; }
+  }
+  function writeCache(data) {
+    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data: data })); } catch (e) {}
+  }
+
+  var inflight = null;
+  function loadSheet() {
+    var cached = readCache();
+    if (cached) return Promise.resolve(cached);
+    if (inflight) return inflight;
+    var url = "https://docs.google.com/spreadsheets/d/" + CONFIG.SHEET_ID +
+      "/gviz/tq?tqx=out:json&gid=" + encodeURIComponent(CONFIG.SHEET_GID);
+    inflight = fetch(url, { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("http-" + res.status);
+        return res.text();
+      })
+      .then(function (text) {
+        var data = parseGviz(text);
+        writeCache(data);
+        inflight = null;
+        return data;
+      })
+      .catch(function (err) { inflight = null; throw err; });
+    return inflight;
+  }
+
+  /* ---------- تحديد أعمدة الشيت ---------- */
+  function mapColumns(cols) {
+    var m = { id: -1, name: -1, grade: -1, total: -1, pct: -1, status: -1, note: -1 };
+    cols.forEach(function (label, i) {
+      var n = norm(label);
+      if (m.id < 0 && n.indexOf("قومي") >= 0) { m.id = i; return; }
+      if (m.name < 0 && (n.indexOf("اسم") >= 0 || n.indexOf("طالب") >= 0)) { m.name = i; return; }
+      if (m.grade < 0 && (n.indexOf("صف") >= 0 || n.indexOf("مرحل") >= 0)) { m.grade = i; return; }
+      if (m.total < 0 && n.indexOf("مجموع") >= 0) { m.total = i; return; }
+      if (m.pct < 0 && (n.indexOf("نسب") >= 0 || n.indexOf("مئوي") >= 0)) { m.pct = i; return; }
+      if (m.status < 0 && (n.indexOf("نتيج") >= 0 || n.indexOf("تقدير") >= 0 || n.indexOf("حاله") >= 0)) { m.status = i; return; }
+      if (m.note < 0 && n.indexOf("ملاحظ") >= 0) { m.note = i; return; }
+    });
+    return m;
+  }
+  function subjectColumns(data, m) {
+    var used = {};
+    Object.keys(m).forEach(function (k) { if (m[k] >= 0) used[m[k]] = 1; });
+    var out = [];
+    data.cols.forEach(function (label, i) {
+      if (used[i]) return;
+      var hasValue = data.rows.some(function (r) { return isNumeric(r[i]) && String(r[i]).trim() !== ""; });
+      if (hasValue) out.push(i);
+    });
+    return out;
+  }
+
+  /* ---------- البحث ---------- */
+  function findRow(data, m, rawId) {
+    var target = onlyDigits(rawId);
+    if (!target) return null;
+    var byId = -1;
+    if (m.id >= 0) {
+      for (var i = 0; i < data.rows.length; i++) {
+        var cell = data.rows[i][m.id];
+        if (onlyDigits(cell) === target) { byId = i; break; }
+      }
+      if (byId < 0) {
+        for (var j = 0; j < data.rows.length; j++) {
+          var c2 = onlyDigits(data.rows[j][m.id]);
+          if (c2 !== "" && Number(c2) === Number(target)) { byId = j; break; }
+        }
+      }
+    }
+    return byId >= 0 ? data.rows[byId] : null;
+  }
+
+  function isThirdPrep(grade) {
+    var n = norm(grade);
+    return n.indexOf("ثالث") >= 0 && n.indexOf("اعداد") >= 0;
+  }
+
+  /* ---------- كلمات تشجيعية ---------- */
+  var CHEERS = {
+    ok: [
+      "مبروك يا بطل! تعبك ومذاكرتك وصلوك لمكان يستاهل تفتخر بيه 💚",
+      "نتيجة تفرّح القلب. خد نفس عميق، وافتخر بنفسك شوية… إنت تستاهل.",
+      "خطوة نجاح جديدة في طريقك. كمّل بنفس الحماس، الطريق لسه فيه حاجات حلوة كتير 🌟",
+      "لولي الأمر: وجودك جنب ابنك أهم من أي درجة. النتيجة دي ثمرة تعبكم مع بعض."
+    ],
+    warn: [
+      "النتيجة مش النهاية، دي مجرد محطة. شوية تركيز في المواد اللي محتاجة، وإن شاء الله الجاي أحسن 💪",
+      "خدها فرصة تعرف إنت قوي في إيه ومحتاج تشتغل على إيه. إنت قادر تكمل.",
+      "النجاح الحقيقي إنك تكمّل بعد أول عقبة. ابدأ من النهاردة، مش بكرة."
+    ],
+    bad: [
+      "الدرجات مش مقياس لقيمتك. خد وقتك، وابدأ خطوة صغيرة كل يوم — الخطوات الصغيرة بتعمل فرق كبير.",
+      "كل واحد فينا بيمر بمحطة صعبة. المهم إنك ترجع تاني، وإنت مش لوحدك في ده.",
+      "قول لأهلك بالكلام اللي في قلبك، واطلب دعمهم. بعدها نبدأ من جديد بخطة بسيطة."
+    ],
+    other: [
+      "كل مجهود بيتحوّل لنتيجة… وكل نتيجة بداية جديدة 💚",
+      "خطوة بخطوة، وإنت بتوصل. بالتوفيق في اللي جاي."
+    ]
+  };
+  function pickCheer(kind) {
+    var arr = CHEERS[kind] || CHEERS.other;
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+  function statusKind(status) {
+    var n = norm(status);
+    if (!n) return "other";
+    if (n.indexOf("ناجح") >= 0) return "ok";
+    if (n.indexOf("دور") >= 0 || n.indexOf("تاني") >= 0 || n.indexOf("ثان") >= 0) return "warn";
+    if (n.indexOf("راسب") >= 0 || n.indexOf("رسوب") >= 0) return "bad";
+    return "other";
+  }
+
+  /* ---------- واجهة ---------- */
+  function setLoading(on) {
+    goBtn.disabled = on;
+    goBtn.classList.toggle("loading", on);
+    goText.textContent = on ? "بجيب النتيجة…" : "استعلام عن النتيجة";
+  }
+
+  var ICONS = {
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>'
+  };
+
+  function stateCard(kind, title, text) {
+    var icon = kind === "err" ? ICONS.alert : (kind === "info" ? ICONS.info : ICONS.search);
+    resultEl.innerHTML =
+      '<article class="card state-card reveal ' + kind + '">' +
+        '<div class="state-icon">' + icon + '</div>' +
+        '<h2 class="state-title">' + esc(title) + '</h2>' +
+        '<p class="state-text">' + text + '</p>' +
+      '</article>';
+    resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function renderStudent(data, m, row, subjIdx) {
+    var name = esc(row[m.name] || "طالب");
+    var grade = esc(row[m.grade] || "");
+    var status = m.status >= 0 ? String(row[m.status] || "") : "";
+    var kind = statusKind(status);
+    var chips = "";
+    if (grade) chips += '<span class="chip">' + grade + '</span>';
+    if (status) chips += '<span class="chip ' + (kind === "other" ? "" : kind) + '">' + esc(status) + '</span>';
+
+    var subs = "";
+    var count = 0;
+    subjIdx.forEach(function (i) {
+      var v = row[i];
+      if (v === "" || v === null || v === undefined) return;
+      subs += '<div class="subject" style="animation-delay:' + (count * 45) + 'ms">' +
+        '<span class="s-name">' + esc(data.cols[i]) + '</span>' +
+        '<span class="s-val">' + esc(fmtNum(v)) + '</span></div>';
+      count++;
+    });
+
+    var totals = "";
+    if (m.total >= 0 && String(row[m.total]) !== "") {
+      totals += '<div class="total-box"><span class="t-label">المجموع</span><span class="t-val">' + esc(fmtNum(row[m.total])) + '</span></div>';
+    }
+    if (m.pct >= 0 && String(row[m.pct]) !== "") {
+      totals += '<div class="total-box"><span class="t-label">النسبة</span><span class="t-val">' + esc(String(row[m.pct])) + '</span></div>';
+    }
+
+    var notes = m.note >= 0 && String(row[m.note] || "").trim()
+      ? '<p class="notes">' + esc(row[m.note]) + '</p>' : "";
+
+    resultEl.innerHTML =
+      '<article class="card result-card reveal">' +
+        '<div class="result-head">' +
+          '<p class="eyebrow">نتيجة الطالب</p>' +
+          '<h2 class="student-name">' + name + '</h2>' +
+          '<div class="chips">' + chips + '</div>' +
+        '</div>' +
+        '<div class="result-body">' +
+          (subs ? '<p class="section-title">الدرجات</p><div class="subjects">' + subs + '</div>' : "") +
+          (totals ? '<div class="totals">' + totals + '</div>' : "") +
+          '<p class="cheer">' + esc(pickCheer(kind)) + '</p>' +
+          notes +
+          '<div class="actions">' +
+            '<button class="btn-ghost" type="button" id="printBtn">طباعة / حفظ PDF</button>' +
+            '<button class="btn-ghost" type="button" id="againBtn">استعلام برقم تاني</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    var p = $("#printBtn"), a = $("#againBtn");
+    if (p) p.addEventListener("click", function () { window.print(); });
+    if (a) a.addEventListener("click", function () {
+      nidInput.value = ""; resultEl.innerHTML = "";
+      nidInput.focus(); window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderThirdPrep(grade) {
+    resultEl.innerHTML =
+      '<article class="card state-card info reveal">' +
+        '<div class="state-icon">' + ICONS.info + '</div>' +
+        '<h2 class="state-title">نتيجة ' + esc(grade || "الثالث الإعدادي") + ' ورقية</h2>' +
+        '<p class="state-text">' +
+          'نتيجة الصف الثالث الإعدادي مش متاحة على الموقع. بتتحدد من <b>كنترول المدرسة</b>، ' +
+          'والنتيجة بتتسلّم ورقياً من المدرسة.<br>تقدر تستلمها من إدارة المدرسة في مواعيد العمل الرسمية.' +
+        '</p>' +
+      '</article>';
+    resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderNotFound() {
+    stateCard("info", "مفيش نتيجة بالرقم ده",
+      'اتأكد إن الرقم القومي مكتوب صح (١٤ رقم من غير مسافات).<br>' +
+      'لو الرقم صح والنتيجة لسه مش ظاهرة، يمكن النتيجة ما اتنشرتش لسه — ' +
+      'جرّب تاني بعد شوية أو اسأل إدارة المدرسة.');
+  }
+  function renderError() {
+    stateCard("err", "تعذّر تحميل النتيجة",
+      'في مشكلة في الاتصال ببيانات النتيجة. اتأكد من الإنترنت وجرّب تاني بعد لحظات.');
+  }
+
+  /* ---------- التنفيذ ---------- */
+  function search() {
+    var raw = nidInput.value;
+    if (!onlyDigits(raw)) {
+      nidInput.focus();
+      stateCard("info", "اكتب الرقم القومي الأول",
+        "الرقم القومي أرقام بس، من غير حروف أو مسافات.");
+      return;
+    }
+    setLoading(true);
+    resultEl.innerHTML = "";
+    loadSheet().then(function (data) {
+      var m = mapColumns(data.cols);
+      if (m.id < 0) throw new Error("no-id-column");
+      var row = findRow(data, m, raw);
+      setLoading(false);
+      if (!row) { renderNotFound(); return; }
+      var grade = m.grade >= 0 ? String(row[m.grade] || "") : "";
+      if (isThirdPrep(grade)) { renderThirdPrep(grade); return; }
+      renderStudent(data, m, row, subjectColumns(data, m));
+    }).catch(function (err) {
+      setLoading(false);
+      if (err && err.message === "no-id-column") {
+        stateCard("err", "الشيت مش مظبوط",
+          "مفيش عمود اسمه «الرقم القومي» في الشيت. لازم يكون فيه عمود بالاسم ده.");
+      } else {
+        renderError();
+      }
+    });
+  }
+
+  goBtn.addEventListener("click", search);
+  nidInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); search(); }
+  });
+  nidInput.addEventListener("input", function () {
+    var clean = onlyDigits(nidInput.value);
+    if (clean !== nidInput.value) nidInput.value = clean;
+  });
+})();
+</script>
+</body>
+</html>
